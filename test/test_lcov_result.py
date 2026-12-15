@@ -1,4 +1,4 @@
-# Copyright 2026 Mete Fatih Cırıt
+# Copyright 2026 Mete Fatih CIRIT
 # Licensed under the Apache License, Version 2.0
 
 import os
