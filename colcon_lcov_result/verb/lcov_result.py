@@ -127,7 +127,8 @@ class LcovResultVerb(VerbExtensionPoint):
         if rc == 0:
             output_files = []
             for pkg in gcc_pkgs:
-                build_dir = Path(context.args.build_base, pkg.name).absolute()
+                build_dir = Path(os.path.abspath(
+                    os.path.join(context.args.build_base, pkg.name)))
                 output_file = build_dir / 'coverage.info'
                 if not output_file.is_file():
                     # lcov 2.4 omits the tracefile for packages without instrumented code.

@@ -29,7 +29,7 @@ def test_missing_tracefile(tmp_path, monkeypatch, instrumented):
     monkeypatch.setattr(lcov_result, 'subprocess', Mock())
     lcov_result.subprocess.run.return_value.returncode = 0
     args = SimpleNamespace(
-        build_base=str(tmp_path), lcov_base=str(tmp_path / 'lcov'),
+        build_base=str(tmp_path / 'built' / '..'), lcov_base=str(tmp_path / 'lcov'),
         zero_counters=False, initial=False, verbose=False, filter=None,
         lcov_config_file='lcovrc', base_paths=[])
     context = SimpleNamespace(args=args)

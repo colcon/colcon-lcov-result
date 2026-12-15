@@ -24,7 +24,7 @@ def check_files(paths):
                 if p.name.endswith('.py') or p.is_dir():
                     missing += check_files([p])
         if path.is_file():
-            content = path.read_text()
+            content = path.read_text(encoding='utf-8')
             if not content:
                 continue
             lines = content.splitlines()
