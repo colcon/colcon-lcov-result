@@ -1,8 +1,11 @@
 ament
 apache
+cirit
 cmake
 colcon
 demangle
+fatih
+gcda
 gcno
 gcov
 genhtml
@@ -10,6 +13,7 @@ iterdir
 lcov
 lcovrc
 linter
+monkeypatch
 nargs
 nofilt
 noqa
@@ -20,10 +24,12 @@ pydocstyle
 pytest
 returncode
 rtype
+scandir
 scspell
 setuptools
 staticmethod
 thomas
 tracefile
 tracefiles
+unittest
 zerocounters
