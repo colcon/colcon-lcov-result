@@ -132,7 +132,12 @@ class LcovResultVerb(VerbExtensionPoint):
                 output_file = build_dir / 'coverage.info'
                 if not output_file.is_file():
                     # lcov 2.4 omits the tracefile for packages without instrumented code.
-                    if build_dir.is_dir() and not any(build_dir.rglob('*.gcno')):
+                    errors = []
+                    has_coverage = any(
+                        name.endswith(('.gcno', '.gcda'))
+                        for _, _, files in os.walk(build_dir, onerror=errors.append)
+                        for name in files)
+                    if not errors and not has_coverage:
                         continue
                     logger.error(f'Missing coverage report: {output_file}')
                     return 1

@@ -4,6 +4,7 @@ cmake
 colcon
 demangle
 fatih
+gcda
 gcno
 gcov
 genhtml
@@ -21,8 +22,8 @@ plugin
 pydocstyle
 pytest
 returncode
-rglob
 rtype
+scandir
 scspell
 setuptools
 staticmethod
