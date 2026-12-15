@@ -127,10 +127,16 @@ class LcovResultVerb(VerbExtensionPoint):
         if rc == 0:
             output_files = []
             for pkg in gcc_pkgs:
-                output_file = os.path.abspath(
-                    os.path.join(context.args.build_base, pkg.name, 'coverage.info'))
-                if os.stat(output_file).st_size != 0:
-                    output_files.append(output_file)
+                build_dir = Path(context.args.build_base, pkg.name).absolute()
+                output_file = build_dir / 'coverage.info'
+                if not output_file.is_file():
+                    # lcov 2.4 omits the tracefile for packages without instrumented code.
+                    if build_dir.is_dir() and not any(build_dir.rglob('*.gcno')):
+                        continue
+                    logger.error(f'Missing coverage report: {output_file}')
+                    return 1
+                if output_file.stat().st_size != 0:
+                    output_files.append(str(output_file))
             if len(output_files) == 0:
                 logger.error('No valid coverage.info files found. Did you run tests?')
                 return 1

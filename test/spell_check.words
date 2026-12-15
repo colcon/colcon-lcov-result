@@ -3,6 +3,7 @@ apache
 cmake
 colcon
 demangle
+fatih
 gcno
 gcov
 genhtml
@@ -10,6 +11,7 @@ iterdir
 lcov
 lcovrc
 linter
+monkeypatch
 nargs
 nofilt
 noqa
@@ -19,6 +21,7 @@ plugin
 pydocstyle
 pytest
 returncode
+rglob
 rtype
 scspell
 setuptools
@@ -26,4 +29,6 @@ staticmethod
 thomas
 tracefile
 tracefiles
+unittest
 zerocounters
+ırıt
