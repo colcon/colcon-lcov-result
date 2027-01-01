@@ -134,7 +134,10 @@ class LcovResultVerb(VerbExtensionPoint):
             if len(output_files) == 0:
                 logger.error('No valid coverage.info files found. Did you run tests?')
                 return 1
-            rc = lcov_add(context, output_files, total_output_file, verbose=context.args.verbose)
+            # With filters the final summary is printed by lcov_remove.
+            rc = lcov_add(
+                context, output_files, total_output_file,
+                verbose=context.args.verbose or not context.args.filter)
 
         if rc != 0:
             return rc

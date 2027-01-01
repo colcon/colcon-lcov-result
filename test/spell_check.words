@@ -26,4 +26,5 @@ staticmethod
 thomas
 tracefile
 tracefiles
+unittest
 zerocounters
